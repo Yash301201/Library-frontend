@@ -2,6 +2,8 @@
 
 React and Vite frontend for the Library Management demo project.
 
+**Live website:** [Open Library Management](https://library-frontend-tau-liart.vercel.app)
+
 ## Run locally
 
 ```powershell
