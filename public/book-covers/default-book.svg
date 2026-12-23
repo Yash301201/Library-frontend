@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="title">
+  <title id="title">Book cover unavailable</title>
+  <rect width="600" height="800" fill="#e9f0e8"/>
+  <rect x="72" y="72" width="456" height="656" rx="24" fill="#163d32"/>
+  <path d="M180 250c0-20 16-36 36-36h174c20 0 36 16 36 36v300c0 20-16 36-36 36H216c-20 0-36-16-36-36z" fill="#f7f4e9"/>
+  <path d="M300 214v372" stroke="#c6a34a" stroke-width="14"/>
+  <path d="M216 277h68M216 312h68M316 277h68M316 312h68" stroke="#287d5a" stroke-width="12" stroke-linecap="round"/>
+  <text x="300" y="650" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#f7f4e9">Library Catalog</text>
+</svg>

@@ -42,6 +42,7 @@ function BookCard({
     (item) => String(item.id) === String(book.id)
   );
 
+  const [imageFailed, setImageFailed] = useState(false);
   const isAvailable = Number(book.availableCopies) > 0;
 
   function handleFavorite() {
@@ -68,10 +69,11 @@ function BookCard({
       {book.image && (
         <img
           className="book-cover"
-          src={book.image}
-          alt={`Cover of ${book.title}`}
+          src={imageFailed || !book.image ? "/book-covers/default-book.svg" : book.image}
+          alt={imageFailed || !book.image ? "Book cover unavailable" : `Cover of ${book.title}`}
           loading="lazy"
           decoding="async"
+          onError={() => setImageFailed(true)}
         />
       )}
 
