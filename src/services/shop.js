@@ -17,9 +17,12 @@ function storageKey(type) {
 }
 
 function readList(type) {
-  const value = JSON.parse(
-    localStorage.getItem(storageKey(type)) || "[]"
-  );
+  let value;
+  try {
+    value = JSON.parse(localStorage.getItem(storageKey(type)) || "[]");
+  } catch {
+    return [];
+  }
 
   if (!Array.isArray(value)) {
     throw new Error("Saved shopping data could not be read.");
