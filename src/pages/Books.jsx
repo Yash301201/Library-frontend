@@ -349,6 +349,7 @@ function Books() {
 
         <input
           type="text"
+          aria-label="Search by title or author"
           placeholder="Search by title or author"
           value={search}
           onChange={e => setSearch(e.target.value)}
@@ -357,6 +358,7 @@ function Books() {
         {/* Category Filter */}
 
         <select
+          aria-label="Filter books by category"
           value={category}
           onChange={e => setCategory(e.target.value)}
         >
@@ -378,6 +380,7 @@ function Books() {
         {/* Availability Filter */}
 
         <select
+          aria-label="Filter books by availability"
           value={availability}
           onChange={e => setAvailability(e.target.value)}
         >
@@ -399,6 +402,7 @@ function Books() {
         {/* Sorting */}
 
         <select
+          aria-label="Sort books"
           value={sort}
           onChange={e => setSort(e.target.value)}
         >
