@@ -427,6 +427,12 @@ function Books() {
 
       </div>
 
+      {!loading && !errorMessage && books.length > 0 && (
+        <p className="book-results" aria-live="polite">
+          Showing {finalBooks.length} of {books.length} books
+        </p>
+      )}
+
       {/* Display Books */}
 
       <div className="books">
