@@ -9,6 +9,7 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   // Role state - missing in your code
   const [role, setRole] = useState("user");
@@ -42,6 +43,8 @@ function Login() {
   async function handleSubmit(e) {
 
     e.preventDefault();
+    if (loading) return;
+    setLoading(true);
     setError("");
 
     try {
@@ -89,6 +92,8 @@ function Login() {
       console.log(error);
       setError("Login failed. Please try again.");
 
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -163,10 +168,13 @@ function Login() {
           <button
             type="submit"
             className="submit-btn"
+            disabled={loading}
           >
-            {role === "admin"
-              ? "Login as Admin"
-              : "Login as User"}
+            {loading
+              ? "Signing in..."
+              : role === "admin"
+                ? "Login as Admin"
+                : "Login as User"}
           </button>
 
         </form>
