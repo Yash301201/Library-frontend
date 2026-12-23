@@ -70,6 +70,8 @@ function BookCard({
           className="book-cover"
           src={book.image}
           alt={`Cover of ${book.title}`}
+          loading="lazy"
+          decoding="async"
         />
       )}
 
