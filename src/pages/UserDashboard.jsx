@@ -2,12 +2,11 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import api from "../services/api";
+import { getShopUser } from "../services/shop";
 
 function UserDashboard() {
 
-  const user = JSON.parse(
-    localStorage.getItem("user")
-  );
+  const user = getShopUser();
 
   const [books, setBooks] = useState([]);
   const [error, setError] = useState("");

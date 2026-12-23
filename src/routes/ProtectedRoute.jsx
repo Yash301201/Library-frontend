@@ -1,10 +1,9 @@
 import { Navigate } from "react-router-dom";
+import { getShopUser } from "../services/shop";
 
 function ProtectedRoute({ children, role }) {
 
-  const user = JSON.parse(
-    localStorage.getItem("user")
-  );
+  const user = getShopUser();
 
   if (!user) {
     return <Navigate to="/login" replace />;

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import { Link } from "react-router-dom";
+import { getShopUser } from "../services/shop";
 
 function AdminDashboard() {
 
-  const user = JSON.parse(localStorage.getItem("user"));
+  const user = getShopUser();
 
   const [books, setBooks] = useState([]);
   const [users, setUsers] = useState([]);

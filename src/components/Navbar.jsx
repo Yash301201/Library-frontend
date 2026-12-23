@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import { getShopUser } from "../services/shop";
 import { useSelector } from "react-redux";
 
 import {
@@ -15,9 +16,7 @@ import {
 
 function Navbar() {
 
-  const user = JSON.parse(
-    localStorage.getItem("user")
-  );
+  const user = getShopUser();
 
   const isAdmin = user?.role === "admin";
   const isUser = user?.role === "user";
