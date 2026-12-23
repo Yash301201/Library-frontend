@@ -6,6 +6,7 @@ function BookDetails() {
   const { id } = useParams();
   const [book, setBook] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
     async function getBook() {
@@ -35,13 +36,14 @@ function BookDetails() {
         <>
           <h1>{book.title}</h1>
 
-          {book.image && (
-            <img
-              className="details-cover"
-              src={book.image}
-              alt={`Cover of ${book.title}`}
-            />
-          )}
+          <img
+            className="details-cover"
+            src={imageFailed || !book.image ? "/book-covers/default-book.svg" : book.image}
+            alt={imageFailed || !book.image ? "Book cover unavailable" : `Cover of ${book.title}`}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageFailed(true)}
+          />
 
           <p>{book.description}</p>
           <p><strong>Author:</strong> {book.author}</p>
