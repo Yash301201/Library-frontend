@@ -4,6 +4,21 @@ React and Vite frontend for the Library Management demo project.
 
 **Live website:** [Open Library Management](https://library-frontend-tau-liart.vercel.app)
 
+## Project visuals
+
+The homepage uses this library reading-room illustration. The repository also includes local book-cover images for the catalog.
+
+<p align="center">
+  <img src="src/assets/library.svg" alt="Illustrated library reading room used on the homepage" width="720" />
+</p>
+
+<p align="center">
+  <img src="public/book-covers/atomic-habits.jpg" alt="Atomic Habits book cover" width="130" />
+  <img src="public/book-covers/python-crash-course.jpg" alt="Python Crash Course book cover" width="130" />
+  <img src="public/book-covers/the-alchemist.jpg" alt="The Alchemist book cover" width="130" />
+  <img src="public/book-covers/wings-of-fire.jpg" alt="Wings of Fire book cover" width="130" />
+</p>
+
 ## Run locally
 
 ```powershell
