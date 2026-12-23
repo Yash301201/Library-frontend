@@ -18,8 +18,10 @@ function AdminDashboard() {
 
       try {
 
-        const booksResponse = await api.get("/books");
-        const usersResponse = await api.get("/users");
+        const [booksResponse, usersResponse] = await Promise.all([
+          api.get("/books"),
+          api.get("/users")
+        ]);
 
         setBooks(booksResponse.data);
         setUsers(usersResponse.data);
