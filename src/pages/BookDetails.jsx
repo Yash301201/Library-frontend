@@ -12,6 +12,7 @@ function BookDetails() {
     async function getBook() {
       setBook(null);
       setErrorMessage("");
+      setImageFailed(false);
 
       try {
         const response = await api.get(`/books/${id}`);
