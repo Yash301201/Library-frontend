@@ -36,6 +36,8 @@ function Register() {
 
       await api.post("/users", {
         ...user,
+        name: user.name.trim(),
+        email: user.email.trim().toLowerCase(),
         role: "user"
       });
 
