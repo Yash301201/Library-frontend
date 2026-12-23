@@ -10,6 +10,7 @@ function AdminDashboard() {
   const [books, setBooks] = useState([]);
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   // Fetch books and users
   useEffect(() => {
@@ -31,6 +32,8 @@ function AdminDashboard() {
         console.log(error);
         setError("Failed to load dashboard data");
 
+      } finally {
+        setLoading(false);
       }
     }
 
@@ -58,6 +61,10 @@ function AdminDashboard() {
   const totalUsers = users.filter(
     user => user.role === "user"
   ).length;
+
+  if (loading) {
+    return <main className="admin-dashboard"><p role="status">Loading dashboard...</p></main>;
+  }
 
   return (
 

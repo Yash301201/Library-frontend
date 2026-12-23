@@ -10,6 +10,7 @@ function UserDashboard() {
 
   const [books, setBooks] = useState([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   const favorites = useSelector(
     state => state.favorites
@@ -24,6 +25,8 @@ function UserDashboard() {
       } catch (error) {
         console.log(error);
         setError("Failed to load books");
+      } finally {
+        setLoading(false);
       }
     }
 
@@ -38,6 +41,10 @@ function UserDashboard() {
   ).length;
 
   const totalFavorites = favorites.length;
+
+  if (loading) {
+    return <main className="user-dashboard"><p role="status">Loading dashboard...</p></main>;
+  }
 
   return (
     <main className="user-dashboard">
