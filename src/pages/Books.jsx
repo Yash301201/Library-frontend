@@ -15,6 +15,7 @@ function Books() {
   // Book States
   const [books, setBooks] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
+  const [loading, setLoading] = useState(true);
 
   // Booking State
   const [bookingId, setBookingId] = useState(null);
@@ -44,6 +45,8 @@ function Books() {
 
         toast.error("Failed to load library data");
 
+      } finally {
+        setLoading(false);
       }
     }
 
@@ -330,10 +333,6 @@ function Books() {
 
       <h1>Book Catalog</h1>
 
-      {errorMessage && (
-        <p role="alert">{errorMessage}</p>
-      )}
-
       {/* Add Book - Admin Only */}
 
       {isAdmin && (
@@ -432,7 +431,11 @@ function Books() {
 
       <div className="books">
 
-        {finalBooks.length === 0 ? (
+        {loading ? (
+          <p role="status">Loading books...</p>
+        ) : errorMessage ? (
+          <p role="alert">{errorMessage}</p>
+        ) : finalBooks.length === 0 ? (
 
           <p>No matching books found.</p>
 
