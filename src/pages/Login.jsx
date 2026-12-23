@@ -132,20 +132,24 @@ function Login() {
 
         <form onSubmit={handleSubmit}>
 
-          <label>Email Address</label>
+          <label htmlFor="login-email">Email Address</label>
 
           <input
+            id="login-email"
             type="email"
+            autoComplete="username"
             placeholder="Enter your email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
-          <label>Password</label>
+          <label htmlFor="login-password">Password</label>
 
           <input
+            id="login-password"
             type="password"
+            autoComplete="current-password"
             placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

@@ -62,9 +62,11 @@ function Register() {
 
         <form onSubmit={handleSubmit}>
 
-          <label>Full Name</label>
+          <label htmlFor="register-name">Full Name</label>
           <input
+            id="register-name"
             type="text"
+            autoComplete="name"
             name="name"
             placeholder="Enter your full name"
             value={user.name}
@@ -72,9 +74,11 @@ function Register() {
             required
           />
 
-          <label>Email Address</label>
+          <label htmlFor="register-email">Email Address</label>
           <input
+            id="register-email"
             type="email"
+            autoComplete="email"
             name="email"
             placeholder="Enter your email"
             value={user.email}
@@ -82,9 +86,11 @@ function Register() {
             required
           />
 
-          <label>Password</label>
+          <label htmlFor="register-password">Password</label>
           <input
+            id="register-password"
             type="password"
+            autoComplete="new-password"
             name="password"
             placeholder="Create a password"
             value={user.password}
