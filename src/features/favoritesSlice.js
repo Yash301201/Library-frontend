@@ -1,11 +1,18 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+function readFavorites() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("favorites") || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
 const favoritesSlice = createSlice({
   name: "favorites",
 
-  initialState: JSON.parse(
-    localStorage.getItem("favorites") || "[]"
-  ),
+  initialState: readFavorites(),
 
   reducers: {
 
